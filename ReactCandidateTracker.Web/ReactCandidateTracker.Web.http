@@ -1,0 +1,6 @@
+@ReactCandidateTracker.Web_HostAddress = http://localhost:5085
+
+GET {{ReactCandidateTracker.Web_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
