@@ -6,7 +6,6 @@ import { useStatusCounts } from '../StatusCountsContext';
 const Details = () => {
 
     const [candidate, setCandidate] = useState();
-    const [showButtons, setShowButtons] = useState(true);
     const { id } = useParams();
     const { loadStatusCounts } = useStatusCounts();
 
@@ -14,7 +13,6 @@ const Details = () => {
         const getCandidate = async () => {
             const { data } = await axios.get(`/api/candidates/get?id=${id}`);
             setCandidate(data);
-            setShowButtons(data.status === 'Pending')
         };
         getCandidate();
     }, []);
@@ -22,10 +20,8 @@ const Details = () => {
     const onButtonClick = async (newStatus) => {
         const updatedCandidate = { ...candidate, status: newStatus };
         await axios.post('/api/candidates/updatestatus', updatedCandidate);
-
         setCandidate(updatedCandidate);
-        setShowButtons(false);
-        loadStatusCounts();
+        await loadStatusCounts();
     }
     
     if (!candidate) {
@@ -52,7 +48,7 @@ const Details = () => {
                         <h4>Status: {candidate.status}</h4>
                         <h4>Notes:</h4>
                         <p>{candidate.notes}</p>
-                        {showButtons &&
+                        {candidate.status === 'Pending' &&
                             <div>
                                 <button className="btn btn-primary" onClick={() => onButtonClick('Confirmed')}>Confirm</button>
                                 <button className="btn btn-danger" onClick={() => onButtonClick('Refused')}>Refuse</button>

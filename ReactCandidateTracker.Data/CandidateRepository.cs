@@ -44,7 +44,7 @@ namespace ReactCandidateTracker.Data
             using var context = new CandidateTrackerDataContext(_connectionString);
             return context.Candidates.Count(c => c.Status == Status.Refused);
         }
-
+        //have one func that takes in status and return candidates
         public List<Candidate> GetPendingCandidates()
         {
             using var context = new CandidateTrackerDataContext(_connectionString);

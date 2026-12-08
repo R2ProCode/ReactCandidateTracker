@@ -18,6 +18,7 @@ const AddCandidate = () => {
     const [isSubmitting, setIsSubmitting] = useState(false);
 
     const onSubmitClick = async (e) => {
+        e.preventDefault();
         setIsSubmitting(true);
         await axios.post('/api/candidates/add', {
             firstName,
@@ -29,7 +30,7 @@ const AddCandidate = () => {
         });
 
         setIsSubmitting(false);
-        loadStatusCounts();
+        await loadStatusCounts();
         navigate('/');
 
     };
